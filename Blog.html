@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ginvert Technologies Blog</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&amp;display=swap">
+<style>
+:root{
+  --primary:#1AB264;
+  --primary-dark:#087C4A;
+  --light-green:#E8F7EF;
+  --soft-green:#B9E8CE;
+  --white:#FFFFFF;
+  --light-grey:#F5F7F6;
+  --dark-text:#26332C;
+}
+html,body{background:var(--primary-dark)}
+body{margin:0;font-family:'Outfit',system-ui,sans-serif;color:var(--dark-text);line-height:1.6}
+a{color:var(--primary-dark);text-decoration:none}
+h1,h2,h3,p{margin:0}
+b{font-weight:700}
+.c{max-width:950px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.u{text-transform:uppercase}
+.h{font-size:clamp(28px,3.4vw,40px);line-height:1.15;font-weight:300;text-transform:uppercase;color:var(--primary-dark)}
+.pp{font-size:15px;line-height:1.7}
+.ph{position:relative;overflow:hidden;background-color:var(--t,var(--primary-dark));background-image:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);background-size:36px 36px}
+.tag{position:absolute;left:14px;bottom:12px;font-size:12px;letter-spacing:.04em;color:var(--white);background:rgba(38,51,44,.8);padding:4px 10px;border-radius:99px}
+.btn{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:12px 28px;border:1px solid var(--primary);background:var(--primary);color:var(--dark-text);font:500 14px/1 'Outfit',sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.btn:hover{background:var(--soft-green);border-color:var(--soft-green);color:var(--dark-text)}
+.o{background:transparent;border-color:rgba(255,255,255,.75);color:var(--white)}
+.o:hover{background:var(--white);border-color:var(--white);color:var(--primary-dark)}
+.nv a{color:var(--white);padding:6px 0;border-bottom:2px solid transparent}
+.nv a.on{border-color:var(--primary)}
+.pr{padding:12px 0;border-bottom:1px solid var(--soft-green);font-size:15px}
+.pr b{display:block;color:var(--primary-dark);font-size:17px;font-weight:500}
+.cs{margin-left:8px;padding:2px 10px;border-radius:99px;background:var(--soft-green);color:var(--dark-text);font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;vertical-align:middle}
+.in{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--soft-green);border-radius:4px;font:inherit;min-height:44px;background:var(--white);color:var(--dark-text)}
+.lb{display:flex;flex-direction:column;gap:6px;font-weight:500}
+.sv{border-top:2px solid var(--soft-green);padding-top:12px}
+.sv span{font-size:13px;color:var(--light-green)}
+.sv h3{margin:2px 0 4px;font-size:20px;font-weight:500}
+.sv p{font-size:14px;font-weight:300}
+.fc{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px 48px}
+.fc h3{margin-bottom:8px;font-size:20px;font-weight:500}
+.fc a{display:flex;align-items:center;min-height:44px;color:var(--white);font-size:15px;font-weight:400}
+.fc a:hover{color:var(--soft-green)}
+.so{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--white);color:var(--primary-dark)}
+.so:hover{background:var(--soft-green)}
+.wm{height:.72em;overflow:hidden;white-space:nowrap;text-align:center;font-size:clamp(72px,20vw,300px);font-weight:700;letter-spacing:.02em;line-height:1;color:transparent;background:linear-gradient(to bottom,rgba(255,255,255,.3),rgba(255,255,255,0));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sp{animation:sp 24s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)} }
+.cw{background:var(--white);padding:36px 32px;display:flex;flex-direction:column;gap:12px;border-top:4px solid var(--primary)}
+.cw h3{font-size:22px;font-weight:500;color:var(--primary-dark)}
+.cw p,.wy p,.pb p,.ci p{font-size:15px;line-height:1.7}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px 28px}
+.wy{border-top:2px solid var(--primary);padding-top:14px}
+.wy span{font-size:13px;font-weight:700;color:var(--primary-dark)}
+.wy h3{margin:2px 0 6px;font-size:20px;font-weight:500}
+.chip{display:inline-block;padding:4px 12px;border-radius:99px;background:var(--soft-green);color:var(--dark-text);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.fb{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--primary-dark);border-radius:99px;font-size:14px;font-weight:500;color:var(--primary-dark)}
+.fb:hover{background:var(--soft-green)}
+.fb.on,.fb.on:hover{background:var(--primary-dark);color:var(--white)}
+.pc{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--soft-green)}
+.pb{padding:24px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.pb h3{font-size:20px;font-weight:500;line-height:1.3}
+.pb a{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
+.dt{font-size:13px}
+.ci{display:flex;align-items:center;gap:16px}
+.ci b{display:block;font-weight:500}
+.ic{display:flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--primary-dark);color:var(--white)}
+.fm .in{border-color:var(--primary-dark)}
+
+/* =========================================
+   RESPONSIVE DESIGN + SOLAR PLACEHOLDERS
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+img, svg {
+  max-width: 100%;
+}
+
+section {
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Solar image placeholders */
+.ph {
+  background-image:
+    linear-gradient(rgba(8, 40, 25, 0.30), rgba(8, 40, 25, 0.30)),
+    url("https://images.unsplash.com/photo-1509391366360-2e959784a276?w=1920&q=85");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Remove fixed page height */
+body > x-dc > div[style*="min-height:5200px"] {
+  min-height: auto !important;
+}
+
+/* General responsive containers */
+.c {
+  width: 100%;
+  max-width: 950px;
+  padding-left: 32px;
+  padding-right: 32px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Hero section */
+#top {
+  min-height: 650px !important;
+  background-position: center;
+}
+
+#top > div:first-child .c {
+  min-height: 85px;
+}
+
+#top .nv {
+  gap: 22px;
+}
+
+#top .c > div:first-child {
+  max-width: 100%;
+}
+
+/* Products section */
+#products .c {
+  align-items: stretch !important;
+}
+
+#about {
+  width: 100%;
+}
+
+#about > div {
+  min-width: 0;
+}
+
+/* Product range and quality sections */
+section[style*="align-items:stretch"] > div {
+  min-width: 0;
+}
+
+section[style*="align-items:stretch"] .ph {
+  background-position: center;
+  background-size: cover;
+}
+
+/* Testimonials */
+section .c > div[style*="border:1px solid var(--primary-dark)"] {
+  min-width: 0;
+}
+
+/* Services */
+#services .c > div {
+  width: 100%;
+}
+
+#services .c > div > div {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Contact */
+#contact .c > div {
+  width: 100%;
+}
+
+.in {
+  max-width: 100%;
+}
+
+/* Footer */
+.fc {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.fc > div {
+  flex: 1 1 150px;
+  min-width: 0;
+}
+
+footer .wm {
+  max-width: 100%;
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 1024px) {
+
+  .c {
+    max-width: 100%;
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+
+  #top {
+    min-height: 620px !important;
+  }
+
+  #top > div:first-child .c {
+    gap: 16px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  #top .nv {
+    gap: 14px;
+    font-size: 12px !important;
+  }
+
+  #top .c > div:first-child {
+    width: 65% !important;
+  }
+
+  #top .sp {
+    width: 110px;
+    height: 110px;
+    right: 28px !important;
+  }
+
+  #services .c > div > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  section[style*="align-items:stretch"] > div {
+    flex: 1 1 50% !important;
+  }
+
+  section[style*="align-items:stretch"] .ph {
+    min-height: 420px !important;
+  }
+
+  .fc {
+    gap: 30px 24px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 767px) {
+
+  .c {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  /* Hero */
+  #top {
+    min-height: auto !important;
+  }
+
+  #top > div:first-child .c {
+    justify-content: center !important;
+    padding: 14px 20px !important;
+    gap: 14px;
+  }
+
+  #top > div:first-child .c > a {
+    font-size: 22px !important;
+    padding: 10px 14px !important;
+  }
+
+  #top .nv {
+    width: 100%;
+    justify-content: center;
+    gap: 12px 18px !important;
+    font-size: 11px !important;
+  }
+
+  #top .c > span {
+    width: 100%;
+    text-align: center;
+    font-size: 12px !important;
+  }
+
+  #top .c[style*="position:relative"] {
+    padding-top: 75px !important;
+    padding-bottom: 90px !important;
+  }
+
+  #top .c > div:first-child {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 24px 0 !important;
+  }
+
+  #top h1 {
+    font-size: clamp(36px, 9vw, 48px) !important;
+  }
+
+  #top .c > div:first-child > p {
+    font-size: 15px !important;
+  }
+
+  #top .sp {
+    width: 65px;
+    height: 65px;
+    top: 5px !important;
+    right: 20px !important;
+  }
+
+  /* Products and about */
+  #about {
+    padding-bottom: 45px !important;
+    gap: 30px !important;
+  }
+
+  #about > div {
+    flex: 1 1 100% !important;
+    margin-top: 0 !important;
+    padding-top: 30px !important;
+  }
+
+  #about > div:first-child {
+    margin-top: -20px !important;
+  }
+
+  #about > div:last-child {
+    padding-top: 10px !important;
+  }
+
+  .h {
+    font-size: clamp(28px, 7vw, 36px);
+  }
+
+  .pp {
+    font-size: 14px;
+  }
+
+  /* Product and quality image sections */
+  section[style*="align-items:stretch"] {
+    flex-direction: column !important;
+  }
+
+  section[style*="align-items:stretch"] > div {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    padding: 45px 20px !important;
+  }
+
+  section[style*="align-items:stretch"] .ph {
+    min-height: 300px !important;
+    width: 100%;
+  }
+
+  /* Testimonials */
+  section .c > div[style*="border:1px solid var(--primary-dark)"] {
+    padding: 28px 24px !important;
+  }
+
+  /* Services */
+  #services {
+    padding: 55px 0 !important;
+  }
+
+  #services .c > div {
+    padding: 24px 18px !important;
+  }
+
+  #services .c > div > div {
+    grid-template-columns: 1fr !important;
+    gap: 22px;
+  }
+
+  #services h2 {
+    font-size: 28px !important;
+  }
+
+  /* Contact */
+  #contact {
+    padding: 55px 0 !important;
+  }
+
+  #contact .c > div {
+    padding: 22px 16px !important;
+    grid-template-columns: 1fr !important;
+  }
+
+  #contact .c > div > label {
+    grid-column: 1 / -1;
+  }
+
+  /* Footer */
+  footer > div:first-child {
+    padding: 48px 20px 0 !important;
+  }
+
+  .fc {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 18px;
+  }
+
+  .fc h3 {
+    font-size: 17px;
+  }
+
+  .fc a {
+    font-size: 13px !important;
+    overflow-wrap: anywhere;
+  }
+
+  footer .wm {
+    font-size: clamp(65px, 19vw, 130px) !important;
+  }
+
+  footer > div:first-child > div:nth-child(2) {
+    flex-direction: column !important;
+  }
+
+  footer .so {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE DEVICES
+========================================= */
+
+@media (max-width: 380px) {
+
+  .c {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  #top .nv {
+    gap: 10px !important;
+    font-size: 10px !important;
+  }
+
+  #top h1 {
+    font-size: 34px !important;
+  }
+
+  .fc {
+    grid-template-columns: 1fr;
+  }
+
+  .btn {
+    padding: 12px 18px;
+    font-size: 12px;
+  }
+
+  #contact .c > p {
+    font-size: 12px !important;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes sectionReveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+section.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+section.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered content animations */
+section.reveal.visible .pr,
+section.reveal.visible .sv,
+section.reveal.visible .fc > div {
+  animation: sectionReveal 0.7s ease both;
+}
+
+section.reveal.visible .pr:nth-child(2),
+section.reveal.visible .sv:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+section.reveal.visible .pr:nth-child(3),
+section.reveal.visible .sv:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+section.reveal.visible .pr:nth-child(4),
+section.reveal.visible .sv:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  section.reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+</style>
+</helmet>
+<div style="min-height:2900px;display:flex;flex-direction:column">
+<div>
+<section class="ph" style="--t:var(--dark-text);color:var(--white)">
+<div style="background:rgba(38,51,44,.55)">
+<div class="c" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 28px;padding-top:0;padding-bottom:0">
+<a href="Main.dc.html" style="display:flex;align-items:center;gap:14px;background:var(--primary-dark);color:var(--white);padding:14px 24px;font-size:28px;font-weight:700;letter-spacing:.06em">GINVERT<span style="font-size:11px;font-weight:400;line-height:1.25;letter-spacing:.06em">SOLAR · BESS<br>ELECTRONICS</span></a>
+<nav class="nv u" style="display:flex;gap:22px;flex-wrap:wrap;font-size:14px;letter-spacing:.06em"><a href="Home.html">Home</a><a href="About.html">About Us</a><a class="on" href="Blog.html">Blog</a><a href="Contact.html">Contact Us</a></nav>
+<span class="u" style="font-size:15px">Call us <b>[+91 00000 00000]</b></span>
+</div>
+</div>
+<div class="c" style="padding-top:72px;padding-bottom:84px">
+<p class="u" style="font-size:14px;font-weight:500;letter-spacing:.08em"><a href="Main.dc.html" style="color:var(--soft-green)">Home</a> / Blog</p>
+<h1 class="u" style="margin-top:14px;font-size:clamp(40px,5vw,60px);line-height:1.08;font-weight:300"><b>Insights</b> &amp; News</h1>
+<p style="max-width:560px;margin-top:16px;font-size:18px;font-weight:300">[Short intro: articles on solar, storage and appliances from the Ginvert team.]</p>
+</div>
+<span class="tag">Hero image placeholder · 1920×600</span>
+</section>
+<section style="background:var(--white);padding:56px 0 0">
+<div class="c" style="display:flex;flex-wrap:wrap;gap:10px">
+<a class="fb on" href="#">All</a><a class="fb" href="#">Solar</a><a class="fb" href="#">BESS</a><a class="fb" href="#">Appliances</a><a class="fb" href="#">Industry News</a>
+</div>
+</section>
+<section style="background:var(--white);padding:40px 0 0">
+<div class="c">
+<div style="display:flex;flex-wrap:wrap;background:var(--light-green)">
+<div class="ph" style="--t:var(--primary-dark);flex:1 1 380px;min-height:340px"><span class="tag">Image placeholder · 960×680</span></div>
+<div style="flex:1 1 380px;box-sizing:border-box;padding:40px;display:flex;flex-direction:column;justify-content:center;gap:14px">
+<span class="chip" style="align-self:flex-start">Featured · Solar</span>
+<h2 class="h" style="font-size:clamp(24px,2.6vw,32px)"><b>[Featured post title: add a headline of up to two lines]</b></h2>
+<p class="pp">[Two-line summary of the featured article.]</p>
+<p style="font-size:14px">[DD Month 2026] · [X min read]</p>
+<a class="btn" href="#" style="align-self:flex-start">Read Article</a>
+</div>
+</div>
+</div>
+</section>
+<section style="background:var(--white);padding:56px 0 88px">
+<div class="c">
+<div class="g3">
+<article class="pc"><div class="ph" style="--t:var(--dark-text);height:200px"><span class="tag">Image placeholder · 800×500</span></div><div class="pb"><span class="chip">Solar</span><h3>[Post title: add a clear, specific headline]</h3><p>[One or two lines summarising the post.]</p><span class="dt">[DD Month 2026]</span><a href="#">Read more →</a></div></article>
+<article class="pc"><div class="ph" style="--t:var(--primary-dark);height:200px"><span class="tag">Image placeholder · 800×500</span></div><div class="pb"><span class="chip">BESS</span><h3>[Post title: add a clear, specific headline]</h3><p>[One or two lines summarising the post.]</p><span class="dt">[DD Month 2026]</span><a href="#">Read more →</a></div></article>
+<article class="pc"><div class="ph" style="--t:var(--primary);height:200px"><span class="tag">Image placeholder · 800×500</span></div><div class="pb"><span class="chip">Appliances</span><h3>[Post title: add a clear, specific headline]</h3><p>[One or two lines summarising the post.]</p><span class="dt">[DD Month 2026]</span><a href="#">Read more →</a></div></article>
+<article class="pc"><div class="ph" style="--t:var(--dark-text);height:200px"><span class="tag">Image placeholder · 800×500</span></div><div class="pb"><span class="chip">Industry News</span><h3>[Post title: add a clear, specific headline]</h3><p>[One or two lines summarising the post.]</p><span class="dt">[DD Month 2026]</span><a href="#">Read more →</a></div></article>
+<article class="pc"><div class="ph" style="--t:var(--primary-dark);height:200px"><span class="tag">Image placeholder · 800×500</span></div><div class="pb"><span class="chip">Solar</span><h3>[Post title: add a clear, specific headline]</h3><p>[One or two lines summarising the post.]</p><span class="dt">[DD Month 2026]</span><a href="#">Read more →</a></div></article>
+<article class="pc"><div class="ph" style="--t:var(--primary);height:200px"><span class="tag">Image placeholder · 800×500</span></div><div class="pb"><span class="chip">BESS</span><h3>[Post title: add a clear, specific headline]</h3><p>[One or two lines summarising the post.]</p><span class="dt">[DD Month 2026]</span><a href="#">Read more →</a></div></article>
+</div>
+</div>
+</section>
+</div>
+<footer style="flex:1;display:flex;flex-direction:column;background:var(--primary-dark);color:var(--white)">
+<div style="align-self:center;width:100%;max-width:1376px;box-sizing:border-box;padding:72px 32px 0">
+<div class="fc">
+<div><h3>Company</h3><a href="Main.dc.html">Home</a><a href="About.dc.html">About Us</a><a href="Blog.dc.html">Blog</a><a href="Contact.dc.html">Contact Us</a><a href="Contact.dc.html">Get a Quote</a></div>
+<div><h3>Products</h3><a href="Main.dc.html">Solar Panels</a><a href="Main.dc.html">Power Inverters</a><a href="Main.dc.html">BESS Solutions</a><a href="Main.dc.html">Chimneys &amp; Ventilation</a></div>
+<div><h3>Services</h3><a href="Main.dc.html">Solar Energy</a><a href="Main.dc.html">Appliance Procurement</a><a href="Main.dc.html">Energy Storage Solutions</a><a href="Main.dc.html">Technical Logistics</a><a href="Main.dc.html">Market Intelligence</a><a href="Main.dc.html">Global Distribution</a></div>
+<div><h3>Legal</h3><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Cookies</a></div>
+<div><h3>Contact</h3><a href="Contact.dc.html">[email@ginvert.com]</a><a href="Contact.dc.html">[+91 00000 00000]</a></div>
+</div>
+<div style="margin-top:40px;padding-top:32px;border-top:1px solid rgba(255,255,255,.3);display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:24px">
+<div style="max-width:560px;font-size:17px;display:flex;flex-direction:column;gap:10px"><p>[Ginvert Technologies HQ, office address, city, India]</p><p>© 2026 Ginvert Technologies. All rights reserved.</p></div>
+<div style="display:flex;gap:12px">
+<a class="so" href="#" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="9" width="3.5" height="12"></rect><circle cx="4.75" cy="4.5" r="2"></circle><path d="M10 9h3.4v1.7c.6-1.1 1.9-2 3.7-2 3.4 0 4 2.2 4 5.2V21h-3.5v-6c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3V21H10z"></path></svg></a>
+<a class="so" href="#" aria-label="X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg></a>
+<a class="so" href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor"></circle></svg></a>
+<a class="so" href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.9c0-.8.5-1 .9-1H17V2h-2.9C10.9 2 10 4.2 10 6.3v2.2H8V12h2v10h4V12h2.8l.4-3.5H14z"></path></svg></a>
+</div>
+</div>
+</div>
+<div aria-hidden="true" style="margin-top:auto;padding-top:32px"><div class="wm">GINVERT</div></div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const sections = document.querySelectorAll("section");
+
+  if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver(
+      function (entries) {
+
+        entries.forEach(function (entry) {
+
+          if (entry.isIntersecting) {
+
+            entry.target.classList.add("visible");
+
+            observer.unobserve(entry.target);
+
+          }
+
+        });
+
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -40px 0px"
+      }
+    );
+
+    sections.forEach(function (section) {
+
+      section.classList.add("reveal");
+
+      observer.observe(section);
+
+    });
+
+  } else {
+
+    sections.forEach(function (section) {
+      section.classList.add("visible");
+    });
+
+  }
+
+});
+</script>
+
+</body>
+</html>
